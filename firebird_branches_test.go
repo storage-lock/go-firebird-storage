@@ -12,7 +12,9 @@ import (
 	"github.com/stretchr/testify/assert"
 )
 
-type stubProvider struct{ *sql_based_storage.Sql92Provider }
+type stubProvider struct {
+	*sql_based_storage.Sql92Provider
+}
 
 func (stubProvider) CreateTableSql(context.Context, string) (string, []any) {
 	return "SELECT 1", nil
