@@ -3,17 +3,15 @@
 ## v0.1.4
 _发布日期：2027-01-01_
 
-- ci: workflow 改用 `go-version-file` 读取 go.mod 的 Go 版本，不再写死 1.23/1.25
-
-## Unreleased
-
 - fix: 建表 SQL 改用 `BLOB SUB_TYPE TEXT`（Firebird 无内置 `TEXT` 类型，原 SQL 报
   `Invalid command - Specified domain or source column TEXT does not exist`）
 - fix: 幂等建表改用 `EXECUTE BLOCK` 脚本（Firebird 5 不支持 `CREATE TABLE IF NOT EXISTS`，
-  原 SQL 报 `Token unknown - line 2, column 5, IF`），依赖 go-sql-based-storage 的
-  `CreateTableScriptProvider` 可选接口
+  原 SQL 报 `Unexpected end of command` / `Token unknown ... IF`），依赖 go-sql-based-storage
+  v0.1.4 的 `CreateTableScriptProvider` 可选接口
+- fix: `NowTimestampSql` 的「未接入真实驱动验证」注释已按实测更新（DATEDIFF 秒数在 Firebird 5 上可用）
 - test: 单元测试不再用 sqlite3 直接跑 Firebird 方言建表，改为注入 sqlite 专用 provider
-- ci: 真实 Firebird 5（sl-firebird:13050）跑通 34 项锁语义子测试（2 项 MultiLock 由能力位
+- ci: workflow 改用 `go-version-file` 读取 go.mod 的 Go 版本，不再写死 1.23/1.25
+- test: 真实 Firebird 5（sl-firebird:13050）跑通 34 项锁语义子测试（2 项 MultiLock 由能力位
   AtomicBatch 自然跳过），耗时 16.58s
 
 ## v0.1.3
@@ -30,11 +28,3 @@ _发布日期：2026-10-24_
 _发布日期：2026-10-12_
 
 - build: 依赖改为已发布版本，移除本地 replace
-
-## v0.1.2
-_发布日期：2026-12-30_
-
-### 测试
-
-- 临时探针 zz_* 转正为正式回归测试
-
